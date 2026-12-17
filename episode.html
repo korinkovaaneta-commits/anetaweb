@@ -196,6 +196,7 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="podcast-episodes.js"></script>
   <script>
     async function loadEpisodeDetail() {
       const container = document.getElementById('episode-container');
@@ -218,17 +219,7 @@
         const xmlDoc = parser.parseFromString(data, 'text/xml');
 
         const items = xmlDoc.getElementsByTagName('item');
-        let episodeIndex = -1;
-        let targetItem = null;
-
-        for (let i = 0; i < items.length; i++) {
-          const itemNum = items.length - i;
-          if (itemNum === episodeNum) {
-            targetItem = items[i];
-            episodeIndex = i;
-            break;
-          }
-        }
+        const targetItem = podcastEpisodeItems(items).get(episodeNum);
 
         if (!targetItem) {
           container.innerHTML = '<div class="error">Epizoda nenalezena</div>';
@@ -306,6 +297,13 @@
         `;
 
         container.innerHTML = html;
+        if (episodeNum === 60 || episodeNum === 67) {
+          const related = document.createElement('p');
+          related.className = 'episode-detail__description';
+          related.innerHTML = 'Přečtěte si také <a href="articles_content/karierni-inventura.html">kariérní inventuru: 20 otázek, které vám pomohou zjistit, jak dál</a>.';
+          container.querySelector('.episode-detail').append(related);
+        }
+
 
       } catch (error) {
         container.innerHTML = '<div class="error">Nepodařilo se načíst epizodu</div>';

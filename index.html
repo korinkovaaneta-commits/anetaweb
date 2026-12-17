@@ -266,6 +266,13 @@
       </div>
       <div class="cards">
         <article class="card">
+          <a href="articles_content/karierni-inventura.html" class="card__inner" aria-labelledby="article-link-14 article-title-14">
+            <h3 class="card__title" id="article-title-14">Kariérní inventura: 20 otázek, které vám pomohou zjistit, jak dál</h3>
+            <p class="card__excerpt">Jste ve své práci spokojení? Využíváte naplno své schopnosti? A víte, jaké máte další kariérní možnosti? Udělejte si kariérní inventuru pomocí 20 otázek, které vám pomohou lépe poznat sami sebe a ujasnit si, kam chcete profesně směřovat.</p>
+            <span class="card__link" id="article-link-14">Přečíst článek →</span>
+          </a>
+        </article>
+        <article class="card">
           <a href="articles_content/12-pracovnich-rad.html" class="card__inner" aria-labelledby="article-link-13 article-title-13">
             <h3 class="card__title" id="article-title-13">12 pracovních rad, které bych dala svému 20letému já</h3>
             <p class="card__excerpt">Teď jsem chytrá. Je mi 41 a mám pocit, že můžu rozdávat rady na počkání. Nebojte se, vám budu dávat jen doporučení. Rady budu dávat sobě, mému 20letému já.</p>
@@ -277,13 +284,6 @@
             <h3 class="card__title" id="article-title-1">Když firmy čtou CV, ale nevidí člověka</h3>
             <p class="card__excerpt">Představte si, že jste se právě rozhodli, že se pustíte do hledání práce. Co uděláte jako první?</p>
             <span class="card__link" id="article-link-1">Přečíst článek →</span>
-          </a>
-        </article>
-        <article class="card">
-          <a href="articles_content/article2.html" class="card__inner" aria-labelledby="article-link-2 article-title-2">
-            <h3 class="card__title" id="article-title-2">Kalendář školního roku pro pracující rodiče</h3>
-            <p class="card__excerpt">Konec prázdnin se blíží. Těšíš se, že ti skončí vymýšlení prázdninového programu, příměstské tábory, dovážení, vyzvedávání a každý den jinak?</p>
-            <span class="card__link" id="article-link-2">Přečíst článek →</span>
           </a>
         </article>
       </div>
@@ -362,6 +362,7 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="podcast-episodes.js"></script>
   <script>
     // Rozbalit/sbalit text epizody
     function toggleEpisodeText(elementId) {
@@ -405,9 +406,10 @@
         }
 
         let episodesHtml = '';
-        const limit = Math.min(3, items.length);
+        const episodeItems = podcastEpisodeItems(items);
+        let shown = 0;
 
-        for (let i = 0; i < limit; i++) {
+        for (let i = 0; i < items.length && shown < 3; i++) {
           const item = items[i];
           let title = item.getElementsByTagName('title')[0]?.textContent || 'Bez názvu';
 
@@ -425,8 +427,9 @@
             .substring(0, 50)
             .replace(/-+$/, '');
 
-          // Číslo epizody (stejně jako v podcast.html)
-          const episodeNumber = items.length - i;
+          const episodeNumber = podcastEpisodeNumber(item);
+          if (!episodeNumber || episodeItems.get(episodeNumber) !== item) continue;
+          shown++;
           const episodeUrl = `episode.html?num=${episodeNumber}&slug=${slug}`;
 
           episodesHtml += `
