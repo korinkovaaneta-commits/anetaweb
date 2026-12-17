@@ -102,3 +102,17 @@ function podcastEpisodeItems(items) {
   }
   return result;
 }
+
+// Nové odkazy nesou GUID přímo v URL; původní adresy zůstávají platné.
+function podcastEpisodeUrl(item, number, slug) {
+  const params = new URLSearchParams({ num: String(number), slug });
+  if (!knownPodcastGuids[number]) {
+    const guid = item.getElementsByTagName('guid')[0]?.textContent.trim();
+    if (guid) params.set('guid', guid);
+  }
+  return `episode.html?${params.toString()}`;
+}
+function podcastEpisodeByGuid(items, guid) {
+  const matches = Array.from(items).filter(item => item.getElementsByTagName('guid')[0]?.textContent.trim() === guid);
+  return matches.length === 1 ? matches[0] : null;
+}

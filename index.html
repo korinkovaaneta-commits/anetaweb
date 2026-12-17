@@ -430,7 +430,7 @@
           const episodeNumber = podcastEpisodeNumber(item);
           if (!episodeNumber || episodeItems.get(episodeNumber) !== item) continue;
           shown++;
-          const episodeUrl = `episode.html?num=${episodeNumber}&slug=${slug}`;
+          const episodeUrl = podcastEpisodeUrl(item, episodeNumber, slug);
 
           episodesHtml += `
             <a href="${episodeUrl}" class="episode" aria-labelledby="episode-link-${episodeNumber} episode-title-${episodeNumber}">

@@ -202,6 +202,7 @@
       const container = document.getElementById('episode-container');
       const params = new URLSearchParams(window.location.search);
       const episodeNum = parseInt(params.get('num'));
+      const episodeGuid = params.get('guid');
 
       if (!episodeNum) {
         container.innerHTML = '<div class="error">Epizoda nenalezena</div>';
@@ -219,7 +220,9 @@
         const xmlDoc = parser.parseFromString(data, 'text/xml');
 
         const items = xmlDoc.getElementsByTagName('item');
-        const targetItem = podcastEpisodeItems(items).get(episodeNum);
+        const targetItem = episodeGuid
+          ? podcastEpisodeByGuid(items, episodeGuid)
+          : podcastEpisodeItems(items).get(episodeNum);
 
         if (!targetItem) {
           container.innerHTML = '<div class="error">Epizoda nenalezena</div>';
